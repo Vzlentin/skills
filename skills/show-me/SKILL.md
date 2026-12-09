@@ -136,4 +136,11 @@ In the chat, Pi draws a ` ```mermaid ` block itself. A diagram for a file (a PR 
   - With no browser: `qlmanage -t -s 1600 -o /tmp /tmp/<name>.svg` on macOS, `rsvg-convert -w 1600 /tmp/<name>.svg -o /tmp/<name>.png` on Linux and WSL.
 - Scripts import `renderMermaid(source, { large })` from `{baseDir}/mermaid.mjs`.
 
+For an architecture or state diagram on a page that the user keeps, write the SVG by hand for a cleaner finish than Mermaid. It costs many edits, so do not use it for a quick view.
+
+- Copy `{baseDir}/templates/bands.svg` (1340 px: bands of cards) or `{baseDir}/templates/states.svg` (640 px: a state machine). Keep its `<style>` and `<defs>`, and change the geometry and the labels.
+- Give each diagram its own prefix in place of `rs-` or `f1-`: in the class of the `<svg>`, in each CSS variable and in each marker `id`. A page holds each SVG as it is, so two diagrams with one prefix break each other's arrows and colors.
+- Take each color from the variables at the top of the `<style>`, so the diagram follows the page theme.
+- SVG does not wrap text, and text set by hand overlaps often. Look at the diagram in the tiles of the `artifacts` check, fix it, and look again.
+
 You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.

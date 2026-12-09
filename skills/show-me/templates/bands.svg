@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="rs-diagram" viewBox="0 0 1340 520" width="1340" height="520" style="max-width:100%;height:auto" role="img" aria-label="Pure CQRS runtime and storage architecture across four vertical bands: Clients and Canon, Transport and Provenance, Explicit tlh host daemon, and Two-File Storage (host.sqlite 100% pi-durable and separate disposable memory_cache.sqlite)">
+<style>
+.rs-diagram {
+  --rs-bg: var(--pele-bg, transparent);
+  --rs-well: var(--sunk, #f5f6f8);
+  --rs-surface: var(--bg, #ffffff);
+  --rs-fg: var(--fg, #1b1f24);
+  --rs-text: var(--text, #1b1f24);
+  --rs-muted: var(--muted, #5f6b7a);
+  --rs-line: var(--border-muted, #8a94a0);
+  --rs-arrow: var(--muted, #5f6b7a);
+  --rs-border: var(--border, #0055a5);
+  --rs-accent: var(--accent, #0055a5);
+  --rs-s1: var(--series-1, #7b1fa2);
+  --rs-s2: var(--series-2, #2e7d32);
+  --rs-s3: var(--series-3, #8a5a00);
+  --rs-err: var(--error, #b42318);
+  --rs-font: var(--sans, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif);
+  --rs-mono: var(--mono, "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace);
+  font-family: var(--rs-font);
+  color: var(--rs-text);
+}
+.rs-diagram .band-head { font: 700 10.5px/1 var(--rs-mono); letter-spacing: 0.08em; fill: var(--rs-muted); }
+.rs-diagram .band-num { font: 700 10.5px/1 var(--rs-mono); fill: var(--rs-accent); }
+.rs-diagram .divider { stroke: var(--rs-line); stroke-width: 1; stroke-dasharray: 4 5; opacity: 0.45; }
+.rs-diagram .header-rule { stroke: var(--rs-line); stroke-width: 1; opacity: 0.3; }
+.rs-diagram .card { fill: var(--rs-surface); stroke: var(--rs-line); stroke-width: 1.25; }
+.rs-diagram .card-accent { fill: var(--rs-surface); stroke: var(--rs-border); stroke-width: 1.5; }
+.rs-diagram .card-sub { fill: var(--rs-well); stroke: var(--rs-line); stroke-width: 1; stroke-opacity: 0.55; }
+.rs-diagram .card-disposable { fill: color-mix(in srgb, var(--rs-s2) 7%, var(--rs-surface)); stroke: var(--rs-s2); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.rs-diagram .card-ro { fill: var(--rs-surface); stroke: var(--rs-line); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.rs-diagram .card-err { fill: color-mix(in srgb, var(--rs-err) 6%, var(--rs-surface)); stroke: var(--rs-err); stroke-width: 1.3; }
+.rs-diagram .title { font: 700 13px/1.2 var(--rs-font); fill: var(--rs-fg); }
+.rs-diagram .title-sm { font: 700 12px/1.2 var(--rs-font); fill: var(--rs-fg); }
+.rs-diagram .title-mono { font: 700 12.5px/1.2 var(--rs-mono); fill: var(--rs-fg); }
+.rs-diagram .body { font: 400 11.5px/1.35 var(--rs-font); fill: var(--rs-text); }
+.rs-diagram .muted { font: 400 10.8px/1.35 var(--rs-font); fill: var(--rs-muted); }
+.rs-diagram .mono { font: 500 10.8px/1.3 var(--rs-mono); fill: var(--rs-text); }
+.rs-diagram .mono-muted { font: 500 10.2px/1.3 var(--rs-mono); fill: var(--rs-muted); }
+.rs-diagram .mono-s2 { font: 600 10.5px/1.3 var(--rs-mono); fill: var(--rs-s2); }
+.rs-diagram .pill-acc { fill: color-mix(in srgb, var(--rs-accent) 18%, var(--rs-surface)); }
+.rs-diagram .pill-s2 { fill: color-mix(in srgb, var(--rs-s2) 16%, var(--rs-surface)); }
+.rs-diagram .pill-err { fill: color-mix(in srgb, var(--rs-err) 16%, var(--rs-surface)); }
+.rs-diagram .pill-muted { fill: var(--rs-well); }
+.rs-diagram .ptxt-acc { font: 700 9.5px/1 var(--rs-mono); letter-spacing: 0.05em; fill: var(--rs-accent); }
+.rs-diagram .ptxt-s2 { font: 700 9.5px/1 var(--rs-mono); letter-spacing: 0.05em; fill: var(--rs-s2); }
+.rs-diagram .ptxt-err { font: 700 9.5px/1 var(--rs-mono); letter-spacing: 0.05em; fill: var(--rs-err); }
+.rs-diagram .ptxt-muted { font: 600 9.5px/1 var(--rs-mono); fill: var(--rs-muted); }
+.rs-diagram .edge { fill: none; stroke: var(--rs-arrow); stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+.rs-diagram .edge-acc { fill: none; stroke: var(--rs-accent); stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+.rs-diagram .edge-s2 { fill: none; stroke: var(--rs-s2); stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+.rs-diagram .edge-dash { fill: none; stroke: var(--rs-s2); stroke-width: 1.45; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+.rs-diagram .foot-bg { fill: var(--rs-well); stroke: var(--rs-line); stroke-width: 0.9; stroke-opacity: 0.45; }
+.rs-diagram .foot-txt { font: 500 10.5px/1 var(--rs-mono); fill: var(--rs-muted); }
+</style>
+
+<defs>
+  <marker id="rs-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--rs-arrow)"/></marker>
+  <marker id="rs-arr-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--rs-accent)"/></marker>
+  <marker id="rs-arr-s2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--rs-s2)"/></marker>
+</defs>
+
+<rect width="1340" height="520" fill="var(--rs-bg)"/>
+<line class="divider" x1="278" y1="14" x2="278" y2="472"/>
+<line class="divider" x1="572" y1="14" x2="572" y2="472"/>
+<line class="divider" x1="932" y1="14" x2="932" y2="472"/>
+<line class="header-rule" x1="16" y1="40" x2="1324" y2="40"/>
+
+<text x="18" y="28"><tspan class="band-num">01</tspan><tspan class="band-head"> · CLIENTS &amp; CANON</tspan></text>
+<text x="296" y="28"><tspan class="band-num">02</tspan><tspan class="band-head"> · TRANSPORT &amp; SECURITY</tspan></text>
+<text x="590" y="28"><tspan class="band-num">03</tspan><tspan class="band-head"> · tlh host (SOLE WRITER)</tspan></text>
+<text x="950" y="28"><tspan class="band-num">04</tspan><tspan class="band-head"> · PURE CQRS STORAGE</tspan></text>
+
+<!-- BAND 01 -->
+<rect class="card" x="16" y="54" width="244" height="106" rx="10"/>
+<text class="title-sm" x="28" y="75">Phone &amp; Browser</text>
+<rect class="pill-muted" x="166" y="62" width="84" height="16" rx="4"/>
+<text class="ptxt-muted" x="208" y="73" text-anchor="middle">webPort HTTP</text>
+<text class="muted" x="28" y="99">Served Parley pages + Pele SVGs</text>
+<text class="mono-muted" x="28" y="118">/artifacts/&lt;hash&gt; · /send</text>
+<text class="muted" x="28" y="138">Principal: web (+ page)</text>
+
+<rect class="card-accent" x="16" y="176" width="244" height="142" rx="10"/>
+<text class="title-sm" x="28" y="198">Terminal Programs</text>
+<text class="mono" x="28" y="220">tlh · inbox · board · runs</text>
+<text class="mono" x="28" y="238">parley show · search · ops</text>
+<text class="muted" x="28" y="262">Local Rex / Herdr panes</text>
+<text class="muted" x="28" y="280">Never opens SQLite directly</text>
+<text class="mono-muted" x="28" y="302">Principal: local</text>
+
+<rect class="card-ro" x="16" y="334" width="244" height="126" rx="10"/>
+<text class="title-sm" x="28" y="356">Read-Only Canon &amp; Auth</text>
+<text class="mono" x="28" y="378">~/vault</text><text class="muted" x="92" y="378">(1-way pointers)</text>
+<text class="mono" x="28" y="398">AGENTS.md · CONTEXT.md</text>
+<text class="mono" x="28" y="418">Pi *.jsonl</text><text class="muted" x="104" y="418">(legacy recall)</text>
+<text class="mono-muted" x="28" y="440">auth.json (0600, outside SQLite)</text>
+
+<!-- Arrows 01 -> 02 -->
+<path class="edge" d="M 260 107 L 292 107" marker-end="url(#rs-arr)"/>
+<path class="edge-acc" d="M 260 247 L 292 247" marker-end="url(#rs-arr-acc)"/>
+
+<!-- BAND 02 -->
+<rect class="card" x="296" y="54" width="258" height="118" rx="10"/>
+<rect class="pill-err" x="308" y="65" width="94" height="16" rx="4"/>
+<text class="ptxt-err" x="355" y="76" text-anchor="middle">SEPARATE PORT</text>
+<text class="title-mono" x="410" y="77">webPort</text>
+<text class="mono-muted" x="308" y="100">127.0.0.1 + &lt;listen&gt;:webPort</text>
+<text class="muted" x="308" y="120">Refuses 0.0.0.0 and ::</text>
+<text class="muted" x="308" y="138">IP/localhost Host guard · nosniff</text>
+<text class="muted" x="308" y="156">JSON-only POST · 0 secrets in URLs</text>
+
+<rect class="card-err" x="296" y="186" width="258" height="164" rx="10"/>
+<rect class="pill-err" x="308" y="197" width="124" height="16" rx="4"/>
+<text class="ptxt-err" x="370" y="208" text-anchor="middle">FAIL-CLOSED LINE 1</text>
+<text class="title-mono" x="308" y="232">host.sock + controlPort</text>
+<text class="mono-muted" x="308" y="252">Local: host.sock (0600)</text>
+<text class="mono-muted" x="308" y="270">Remote: &lt;listen&gt;:controlPort</text>
+<text class="body" x="308" y="294">Line 1 must be valid <tspan class="mono">hello</tspan></text>
+<text class="muted" x="308" y="312">within 64 KB / 5 s, else</text>
+<text class="mono" x="308" y="330">socket.destroy() immediately</text>
+
+<rect class="card-sub" x="296" y="364" width="258" height="96" rx="10"/>
+<text class="title-sm" x="308" y="385">Provenance &amp; Wire</text>
+<text class="mono-muted" x="308" y="405">pi-schema@1.8.0 additive NDJSON</text>
+<text class="muted" x="308" y="424">local · web · agent · task</text>
+<text class="muted" x="308" y="443">Clients never auto-retry lost writes</text>
+
+<!-- Arrows 02 -> 03 -->
+<path class="edge" d="M 554 113 L 586 113" marker-end="url(#rs-arr)"/>
+<path class="edge-acc" d="M 554 268 L 586 268" marker-end="url(#rs-arr-acc)"/>
+
+<!-- BAND 03 -->
+<rect class="card-accent" x="590" y="54" width="324" height="406" rx="10"/>
+<rect class="pill-acc" x="602" y="65" width="130" height="17" rx="4"/>
+<text class="ptxt-acc" x="667" y="76.5" text-anchor="middle">EXPLICIT 3-FILE HOST</text>
+<text class="title-mono" x="742" y="78">tlh host</text>
+<text class="muted" x="602" y="100">systemd --user / launchd · restarts clean</text>
+
+<rect class="card-sub" x="602" y="114" width="300" height="84" rx="7"/>
+<text class="title-mono" x="614" y="133">api.ts + pages.ts</text>
+<text class="muted" x="614" y="152">tsc-exhaustive OperationHandlers</text>
+<text class="muted" x="614" y="170">Writes: direct session.commit(tx)</text>
+<text class="mono-s2" x="614" y="188">Reads: await indexer.caughtUpTo(seq)</text>
+
+<rect class="card-sub" x="602" y="208" width="300" height="122" rx="7"/>
+<text class="title-mono" x="614" y="227">boot.ts · pi-durable Harness</text>
+<text class="muted" x="614" y="246">registry.install(scope, kernel, subagents,</text>
+<text class="muted" x="614" y="262">asks, todos, mcp, memory, workflows, work, kit)</text>
+<text class="mono-muted" x="614" y="284">ExecutionEnv injects ProjectDoc.env once</text>
+<text class="mono-muted" x="614" y="302">In-process native Tasks (0 worker IPC)</text>
+<text class="mono-muted" x="614" y="320">observeConversation() streams TUI tokens</text>
+
+<rect class="card-disposable" x="602" y="340" width="300" height="108" rx="7"/>
+<text class="title-mono" x="614" y="359">indexer.ts (Async Read Indexer)</text>
+<text class="muted" x="614" y="378">Subscribes to session.observeCommits()</text>
+<text class="muted" x="614" y="396">+ file watchers (~/vault, CONTEXT, .jsonl)</text>
+<text class="mono-s2" x="614" y="416">Tracks lastProjectedSeq · pushes deltas</text>
+<text class="muted" x="614" y="434">Separate DB file -&gt; zero write deadlock</text>
+
+<!-- Arrows 03 -> 04 -->
+<path class="edge-acc" d="M 914 156 L 946 156" marker-end="url(#rs-arr-acc)"/>
+<path class="edge-s2" d="M 914 388 L 946 388" marker-end="url(#rs-arr-s2)"/>
+
+<!-- BAND 04 -->
+<rect class="card-accent" x="950" y="54" width="374" height="162" rx="10"/>
+<rect class="pill-acc" x="962" y="65" width="142" height="17" rx="4"/>
+<text class="ptxt-acc" x="1033" y="76.5" text-anchor="middle">100% pi-durable TRUTH</text>
+<text class="title-mono" x="1114" y="78">host.sqlite</text>
+<text class="muted" x="962" y="100">Owned solely by pi-durable SqliteStorage</text>
+<rect class="card-sub" x="962" y="112" width="350" height="92" rx="7"/>
+<text class="mono" x="974" y="131">pi_* tables</text><text class="muted" x="1062" y="131">conversations, entries, tasks, signals</text>
+<text class="mono" x="974" y="150">Layer 1 docs</text><text class="muted" x="1068" y="150">project, scope, ask, answer, memory</text>
+<text class="mono" x="974" y="169">Layer 2 docs</text><text class="muted" x="1068" y="169">run_meta, item, parley, repo, link</text>
+<text class="mono-muted" x="974" y="191">0 raw prj_* · 0 rm_* · 0 RO handle here</text>
+
+<!-- Vertical observeCommits arrow -->
+<path class="edge-dash" d="M 1137 216 L 1137 248" marker-end="url(#rs-arr-s2)"/>
+
+<rect class="card-disposable" x="950" y="252" width="374" height="142" rx="10"/>
+<rect class="pill-s2" x="962" y="263" width="122" height="17" rx="4"/>
+<text class="ptxt-s2" x="1023" y="274.5" text-anchor="middle">DISPOSABLE READS</text>
+<text class="title-mono" x="1094" y="276">memory_cache.sqlite</text>
+<text class="mono" x="962" y="300">idx_projects · idx_items · idx_parleys</text>
+<text class="mono" x="962" y="318">idx_open_asks · idx_runs · idx_memories</text>
+<text class="mono" x="962" y="336">mem_turns · mem_fts (FTS5) · cursors</text>
+<text class="mono-s2" x="962" y="360">Sole DB for read-only memory.sql (0 secrets)</text>
+<text class="muted" x="962" y="380">rm memory_cache.sqlite -&gt; clean rebuild</text>
+
+<rect class="card" x="950" y="406" width="374" height="54" rx="10"/>
+<text class="title-mono" x="962" y="428">blobs/&lt;hash&gt;</text>
+<text class="muted" x="1074" y="428">Content-addressed spills (&gt;16 KB)</text>
+<text class="muted" x="962" y="447">Shell outputs · kernel display figures · /artifacts/&lt;hash&gt;</text>
+
+<!-- Footer invariant strip -->
+<rect class="foot-bg" x="16" y="482" width="1308" height="26" rx="6"/>
+<text class="foot-txt" x="670" y="499" text-anchor="middle">Invariant A: 1 atomic pi-durable tx per fact (write guards read tx directly) · Invariant B: sole writer tlh host, zero projection.drain() on writes</text>
+</svg>
