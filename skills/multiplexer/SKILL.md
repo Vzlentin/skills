@@ -16,7 +16,7 @@ printf 'MULTIPLEXER=%s TMUX=%s TMUX_PANE=%s REX_BLOCK=%s HC_TERMINAL_ID=%s HERDR
   "${MULTIPLEXER:-}" "${TMUX:-}" "${TMUX_PANE:-}" "${REX_BLOCK:-}" "${HC_TERMINAL_ID:-}" "${HERDR_ENV:-}"
 ```
 
-If `TMUX`, `REX_BLOCK`, `HC_TERMINAL_ID`, and `HERDR_ENV` are all empty (and `MULTIPLEXER` is unset), tell the user you are not inside a known multiplexer and stop.
+If `TMUX`, `REX_BLOCK`, `HC_TERMINAL_ID`, and `HERDR_ENV` are all empty and `MULTIPLEXER` is unset, tell the user you are not inside a known multiplexer and stop. Even with a custom `MULTIPLEXER` set, step 3 (inspect, read, send input) still requires one of the four backend env vars.
 
 ## 2. Open a side pane or tab
 
@@ -35,12 +35,12 @@ The command starts in `$PWD`, and the pane closes when it exits. Prefix `<argv..
 Use the backend matching the first non-empty env var from step 1:
 
 - **`TMUX` set:** use `tmux` directly:
-  - Open pane or tab: `tmux split-window -h [-d] [-t "$TMUX_PANE"] -c "$PWD" -- <argv...>` or `tmux new-window [-d] [-t "$TMUX_PANE"] -c "$PWD" -- <argv...>` (omit `-d` to focus)
+  - Open pane or tab: `tmux split-window -h [-d] [-t "$TMUX_PANE"] -c "$PWD" -- <argv...>` or `tmux new-window [-d] -c "$PWD" -- <argv...>` (omit `-d` to focus; wrap a single-word `<argv...>` with `env --` so tmux does not pass it to `sh -c`)
   - List panes: `tmux list-panes -a -F '#{session_name}:#{window_index}.#{pane_index} #{pane_id} #{pane_current_command} #{pane_current_path}'`
   - Read pane: `tmux capture-pane -p -t <pane> -S -200` (omit `-S` for alternate-screen TUIs)
   - Send text: `tmux send-keys -t <pane> -l -- <text>` then `tmux send-keys -t <pane> Enter`
   - Kill pane: `tmux kill-pane -t <pane>`
-- **`REX_BLOCK` set:** read `{baseDir}/../rex/SKILL.md` if present, or run `rex __internal skill`.
+- **`REX_BLOCK` set:** read `{baseDir}/../rex/SKILL.md` if present, or run `rex skill show`.
 - **`HC_TERMINAL_ID` or `HERDR_ENV` set:** read `{baseDir}/../herdr/SKILL.md` if present, or inspect `hc --help` / `herdr --help`. Always check `HC_TERMINAL_ID` before `HERDR_ENV` (a stale `HERDR_ENV=1` can linger inside `hc`).
 
 ## Safety
