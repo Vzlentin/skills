@@ -6,7 +6,7 @@ Agent skills for Pi and other coding agents.
 - `artifacts`: make HTML pages with widgets that the reader plays, share copies and PDFs.
 - `writing-pr`: write short pull request titles and bodies.
 - `chief-of-staff`: drive a long-running goal or multi-wave effort end to end with workflows runs and subagents.
-- `multiplexer`: detect the active terminal multiplexer (`tmux`, Rex, Herdr/`hc`), place panes or tabs via `MULTIPLEXER`, and route inspection or control to the active backend.
+- `multiplexer`: open, list, read, message, and close panes in Rex or Herdr through the command that `MULTIPLEXER` names, and find the guide of the active multiplexer for the rest.
 - `dia`: read and drive your Dia browser on macOS, with your logged-in sessions.
 
 ## Install
